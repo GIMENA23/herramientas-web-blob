@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Herramientas Web Interactivas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo decorativo claro rosado -->
+  <div class="bg">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="topbar">
+    <h1>Herramientas Web</h1>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist" aria-label="Secciones">
+      <button class="tab active" data-target="create-txt" role="tab" aria-selected="true">📄 TXT</button>
+      <button class="tab" data-target="create-signature" role="tab" aria-selected="false">✍️ Firma</button>
+      <button class="tab" data-target="view-files" role="tab" aria-selected="false">🗂️ Archivos</button>
+      <button class="tab" data-target="record-audio" role="tab" aria-selected="false">🎙️ Audio</button>
+    </nav>
+
+    <!-- TXT -->
+    <section id="create-txt" class="panel active" role="tabpanel">
+      <h2>Generador de Archivos TXT</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="txt-file-name">Nombre del archivo</label>
+          <input id="txt-file-name" placeholder="mi-nota" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="txt-file-content">Contenido</label>
+        <textarea id="txt-file-content" placeholder="Escribe el contenido..."></textarea>
+      </div>
+      <div class="row">
+        <button id="download-txt-button" class="btn primary">⬇️ Descargar TXT</button>
+        <button id="copy-txt" class="btn">📋 Copiar</button>
+        <span id="txt-info-message" class="message"></span>
+      </div>
+    </section>
+
+    <!-- Firma -->
+    <section id="create-signature" class="panel" role="tabpanel">
+      <h2>Firma Digital</h2>
+      <p class="subtle">Dibuja tu firma y descárgala como PNG.</p>
+      <div class="toolbar">
+        <label>Color <input type="color" id="pen-color" value="#111827"></label>
+        <label>Grosor <input type="range" id="pen-size" min="1" max="24" value="2"></label>
+        <button id="clear-signature-button" class="btn">🧹 Borrar</button>
+        <button id="preview-signature-button" class="btn">👀 Vista Previa</button>
+        <button id="download-signature-button" class="btn primary">⬇️ Descargar</button>
+      </div>
+      <canvas id="signature-pad" width="700" height="260" aria-label="Área de firma"></canvas>
+      <img id="signature-preview" alt="Vista previa de la firma" />
+      <p id="signature-info-message" class="message"></p>
+    </section>
+
+    <!-- Archivos -->
+    <section id="view-files" class="panel" role="tabpanel">
+    <div class="row between">
+        <h2>Ver Archivos</h2>
+        <div class="badge"><span id="file-count">0</span> archivos</div>
+    </div>
+    <p class="subtle">Arrastra y suelta archivos o usa el selector. Soportados: imágenes, PDF, video, audio, TXT/JSON/CSV/MD.</p>
+
+    <div class="viewer-toolbar">
+        <input type="file" id="file-viewer-input" multiple />
+    </div>
+
+    <div id="drop-zone" tabindex="0" class="drop-zone">
+        <div class="drop-cta">
+        <div class="drop-icon">📁</div>
+        <div>Soltá archivos aquí</div>
+        <small>o haz clic para elegir</small>
+        </div>
+    </div>
+
+    <div id="preview-grid" class="preview-grid"></div>
+    </section>
+
+
+    <!-- Audio -->
+    <section id="record-audio" class="panel" role="tabpanel">
+      <h2>Grabador de Audio</h2>
+      <div class="row">
+        <button id="start-record" class="btn primary">▶️ Iniciar</button>
+        <button id="stop-record" class="btn" disabled>⏹️ Detener</button>
+        <a id="download-audio" class="btn" style="display:none">⬇️ Descargar Audio</a>
+      </div>
+      <div class="level">
+        <div id="mic-dot" class="dot"></div>
+        <span id="audio-message" class="message">Listo para grabar.</span>
+      </div>
+      <audio id="audio-playback" controls style="display:none;"></audio>
+    </section>
+  </main>
+
+  <!-- Toasts -->
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
